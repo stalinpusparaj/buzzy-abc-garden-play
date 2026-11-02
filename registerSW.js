@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/buzzy-abc-garden-play/sw.js', { scope: '/buzzy-abc-garden-play/' })})}

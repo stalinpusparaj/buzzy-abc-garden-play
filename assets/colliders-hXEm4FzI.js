@@ -1,0 +1,1 @@
+import{Bn as e,mt as t,o as n,pt as r}from"./three.core-Cm68NFdc.js";import{n as i}from"./dispose-CpuCpjDe.js";var a=i(new t({visible:!1})),o=i(new e(1,10,8));i(new n(1,1,1));function s(e,t,n=0){let i=new r(o,a);return i.scale.setScalar(t),i.position.y=n,i.visible=!1,i.userData.hitOwner=e,i.name=`collider`,e.add(i),i}export{s as t};

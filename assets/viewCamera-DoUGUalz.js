@@ -1,0 +1,1 @@
+import{Dt as e}from"./three.core-Cm68NFdc.js";function t(t){let n=t.viewport(),r=new e(t.camera.fov,n.width/Math.max(1,n.height));return r.position.copy(t.view.pos),r.lookAt(t.view.look),r.updateMatrixWorld(!0),r}export{t};

@@ -1,0 +1,23 @@
+# Sample static-host headers (Netlify / Cloudflare Pages format) for Buzzy ABC Garden.
+# Brief §10.2: everything is same-origin. Keep the CSP identical to CSP in vite.config.ts
+# (the build also puts it in a <meta> tag); frame-ancestors only works as a real header.
+# Under a subpath, prefix the paths, e.g. /play/* and /play/sw.js.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+# The service worker and its registration must never be served stale.
+/sw.js
+  Cache-Control: no-cache
+/registerSW.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+
+# Hashed build output can be cached forever.
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable
